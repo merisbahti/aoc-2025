@@ -26,25 +26,28 @@
 43
 43
 76")
+
 (def input (get-input-for-day))
 
-
-
 (defn sol1 [input]
-  (->> (str/split-lines input)
-     frequencies
-     ((partial sort-by #(- (second %))))
-     (take 3)
-     (map #(Integer. (first %)))
-       (apply *)))
+  (->> input
+   str/split-lines
+   (map parse-long)
+   frequencies
+   (sort-by second >)
+   (take 3)
+   (map first)
+   (apply *)))
 
 (defn sol2 [input]
-  (->> (str/split-lines input)
-     frequencies
-     ((partial sort-by second))
-     (take 3)
-     (map #(Integer. (first %)))
-     (apply *)))
+  (->> input
+   str/split-lines
+   (map parse-long)
+   frequencies
+   (sort-by second <)
+   (take 3)
+   (map first)
+   (apply *)))
 
 (deftest input-tests
   (testing "part 1"
